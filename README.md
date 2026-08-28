@@ -86,6 +86,27 @@ the Google Maps link you sent (-1.2379275, 36.7267739) — no API key
 needed, so nothing to configure. If the pin is ever slightly off, update
 `LOCATION_LAT` / `LOCATION_LNG` in `app.js`.
 
+## 5. Cart & checkout (new)
+
+Priced items now have a quantity stepper (− 1 +) and an **Add to Cart**
+button instead of a single order button. A cart icon with a badge sits in
+the top bar — it opens a slide-in panel where customers can adjust
+quantities, remove items, and see a running total. **Checkout via
+WhatsApp** turns the whole cart into one message listing every item,
+quantity, line total, grand total, and the M-Pesa Paybill details, then
+opens WhatsApp and empties the cart.
+
+The cart lives in the browser's memory for that visit only — it doesn't
+persist if the page is refreshed or closed. That's intentional: it keeps
+the site simple and avoids any risk of a stale cart confusing a returning
+customer. The 4 "Price on request" items (FHIA-17, Apple, Grape, Lemon)
+keep their original single "Enquire on WhatsApp" button, since there's no
+price to total up yet.
+
+This was modeled on Jumia's add-to-cart → cart review → checkout pattern,
+adapted for a WhatsApp-order business: no accounts, delivery forms, or
+payment gateway — checkout just hands the order to WhatsApp instead.
+
 ## Editing `products.json`
 
 Each product looks like this:
